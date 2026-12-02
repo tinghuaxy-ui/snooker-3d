@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 斯诺克</title>
+</head>
+<body>
+  <div id="app">
+    <header id="top-hud">
+      <div class="title">斯诺克</div>
+      <div class="status-row">
+        <span>选手一: <strong id="score-p1">0</strong></span>
+        <span>选手二: <strong id="score-p2">0</strong></span>
+        <span>当前选手: <strong id="current-player">1</strong></span>
+        <span>单杆: <strong id="current-break">0</strong></span>
+        <span>目标: <strong id="target-ball">红球</strong></span>
+      </div>
+      <div class="hints">
+        左键拖拽瞄准（<strong>←/→</strong> 或 <strong>Shift</strong> 微调）| 右侧 <strong>拉杆下拉松手</strong> 或 <strong>按住空格</strong> 击球 |
+        <strong>C</strong> 俯视，<strong>S</strong> 归中，<strong>R</strong> 重开
+      </div>
+      <div id="toast-msg" class="toast"></div>
+    </header>
+
+    <div id="canvas-container"></div>
+
+    <!-- 左下角：每杆得分情况闪现记录 -->
+    <div id="turn-log" class="turn-log"></div>
+
+    <!-- 右侧专业拉杆击球区 -->
+    <aside id="cue-pull-panel" title="按住向下拉动球杆，松手击球（拉回顶部取消）">
+      <div class="pull-label">拉杆击球</div>
+      <div id="cue-pull-track" class="pull-track">
+        <div id="cue-pull-fill" class="pull-fill"></div>
+        <div id="cue-pull-handle" class="pull-handle">
+          <div class="mini-cue-tip"></div>
+          <div class="mini-cue-shaft"></div>
+          <div class="mini-cue-butt"></div>
+        </div>
+      </div>
+      <div id="pull-pct-label" class="pull-pct">0%</div>
+    </aside>
+
+    <!-- 底部控制面板 -->
+    <footer id="bottom-hud">
+      <div class="power-section">
+        <div class="power-labels">
+          <span>力度 <strong id="power-pct">0%</strong></span>
+          <span>速度 <strong id="power-speed">0.0 m/s</strong></span>
+        </div>
+        <div class="power-bar">
+          <div id="power-fill" class="power-fill"></div>
+          <div class="tick" style="left: 25%"></div>
+          <div class="tick" style="left: 50%"></div>
+          <div class="tick" style="left: 75%"></div>
+        </div>
+      </div>
+
+      <div class="spin-section">
+        <div class="spin-labels">
+          <span>左右 <strong id="spin-x-pct">0%</strong></span>
+          <span>高低 <strong id="spin-y-pct">0%</strong></span>
+        </div>
+        <div id="spin-pad" class="spin-pad" title="拖拽设置高低杆与加塞">
+          <div class="crosshair-h"></div>
+          <div class="crosshair-v"></div>
+          <div id="spin-dot" class="spin-dot"></div>
+          <span class="spin-hint">S 归中</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
